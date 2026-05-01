@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timure Yatayat | Kathmandu – Timure Route</title>
+  <link href="https://fonts.googleapis.com/css2?family=Khand:wght@400;600;700&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #d71920;
+      --primary-dark: #b9151b;
+      --accent: #006a4e;
+      --accent-light: #2aa876;
+      --deep: #0f172a;
+      --light: #f8fafc;
+      --sand: #f2e9dc;
+      --gold: #f9b233;
+      --shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hind", sans-serif;
+      color: var(--deep);
+      background: linear-gradient(135deg, #fff5e5 0%, #fdf9f4 30%, #ffffff 100%);
+    }
+
+    header {
+      background: linear-gradient(120deg, rgba(215, 25, 32, 0.95), rgba(0, 106, 78, 0.92)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+      color: #fff;
+      padding: 40px 10% 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.2), transparent 60%);
+      opacity: 0.9;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: "Khand", sans-serif;
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 520px;
+      opacity: 0.95;
+    }
+
+    .hero .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 24px;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+      transform: rotate(-2deg);
+    }
+
+    main {
+      padding: 0 10% 80px;
+      display: grid;
+      gap: 40px;
+      margin-top: -50px;
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .fleet {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .fleet-card {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.85));
+      border-radius: 20px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .fleet-card h3 {
+      font-family: "Khand", sans-serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .fleet-card span {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .fleet-card img {
+      width: 100%;
+      border-radius: 16px;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stop {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
+    }
+
+    .stop:last-child {
+      border-bottom: none;
+    }
+
+    .stop .distance {
+      font-family: "Khand", sans-serif;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .stop strong {
+      font-family: "Khand", sans-serif;
+      font-size: 1.3rem;
+    }
+
+    .fare-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .fare-card {
+      background: var(--sand);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: grid;
+      gap: 10px;
+    }
+
+    .fare-card h4 {
+      font-family: "Khand", sans-serif;
+      font-size: 1.4rem;
+    }
+
+    .fare-card span {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .draggable-zone {
+      position: relative;
+      min-height: 230px;
+      border-radius: 24px;
+      background: linear-gradient(130deg, rgba(0, 106, 78, 0.1), rgba(249, 178, 51, 0.18));
+      overflow: hidden;
+    }
+
+    .chip {
+      position: absolute;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip span {
+      font-size: 1.1rem;
+    }
+
+    .chip.primary { border: 2px solid var(--primary); }
+    .chip.accent { border: 2px solid var(--accent); }
+    .chip.gold { border: 2px solid var(--gold); }
+
+    .footer {
+      text-align: center;
+      color: rgba(15, 23, 42, 0.7);
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 30px 6% 60px; }
+      main { padding: 0 6% 60px; }
+      .stop { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <div class="badge">🇳🇵 Kathmandu • Nuwakot • Timure</div>
+        <h1>Timure Yatayat</h1>
+        <p>
+          Reliable intercity travel from Kathmandu New Bus Park (Gongabu) to Timure.
+          We serve 60+ buses, 40+ EV vans, and 100+ vehicles with comfort, safety, and
+          Nepali hospitality.
+        </p>
+      </div>
+      <img
+        src="https://images.unsplash.com/photo-1465447142348-e9952c393450?auto=format&fit=crop&w=900&q=80"
+        alt="Nepal road travel"
+      />
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2 style="font-family: 'Khand', sans-serif; font-size: 2rem; margin-bottom: 12px;">Fleet Highlights</h2>
+      <div class="fleet">
+        <article class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=900&q=80" alt="Comfort coach bus" />
+          <h3>Luxury Buses</h3>
+          <p>60+ deluxe buses with AC, reclining seats, Wi-Fi, and smooth hill driving.</p>
+          <span>Capacity: 35-45 seats</span>
+        </article>
+        <article class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Electric van" />
+          <h3>EV Vans</h3>
+          <p>40+ electric vans with rapid charging support at Kakani ⚡.</p>
+          <span>Capacity: 12-14 seats</span>
+        </article>
+        <article class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Scenic Nepali road" />
+          <h3>Safety & Service</h3>
+          <p>GPS tracking, trained crews, and clean rest stops along the highway.</p>
+          <span>Daily departures</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-family: 'Khand', sans-serif; font-size: 2rem; margin-bottom: 12px;">Route: Gongabu → Timure</h2>
+      <div class="timeline">
+        <div class="stop">
+          <div class="distance">0 km</div>
+          <div>
+            <strong>Gongabu (Kathmandu New Bus Park)</strong>
+            <p>Central Departure Terminal</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="distance">8 km</div>
+          <div>
+            <strong>Balaju</strong>
+            <p>Industrial corridor stop</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="distance">18 km</div>
+          <div>
+            <strong>Tokha Chowk</strong>
+            <p>Hillside residential area</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="distance">28 km</div>
+          <div>
+            <strong>Kakani ⚡</strong>
+            <p>Major stop • EV Charging Station</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="distance">45 km</div>
+          <div>
+            <strong>Trishuli Bazaar</strong>
+            <p>Commercial hub on Trishuli River</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="distance">60 km</div>
+          <div>
+            <strong>Betrawati</strong>
+            <p>Nuwakot gateway town</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="distance">72 km</div>
+          <div>
+            <strong>Timure Terminal</strong>
+            <p>Final destination • Nuwakot District</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-family: 'Khand', sans-serif; font-size: 2rem; margin-bottom: 12px;">Sample Fares (Dummy)</h2>
+      <div class="fare-grid">
+        <div class="fare-card">
+          <h4>Luxury Bus</h4>
+          <p>Gongabu → Timure</p>
+          <span>NPR 680</span>
+          <p>Daily service • Snacks included</p>
+        </div>
+        <div class="fare-card">
+          <h4>EV Van</h4>
+          <p>Gongabu → Timure</p>
+          <span>NPR 520</span>
+          <p>Eco-friendly • Fast ride</p>
+        </div>
+        <div class="fare-card">
+          <h4>Short Hop (Gongabu → Kakani)</h4>
+          <p>Bus / EV Van</p>
+          <span>NPR 250 / 200</span>
+          <p>Quick access to hill stations</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-family: 'Khand', sans-serif; font-size: 2rem; margin-bottom: 12px;">Move the Service Highlights</h2>
+      <p style="margin-bottom: 16px;">Drag the bubbles to explore our dynamic services. Works on desktop and mobile.</p>
+      <div class="draggable-zone" id="draggableZone">
+        <div class="chip primary" style="top: 24px; left: 30px;">🚌 <span>Deluxe Coaches</span></div>
+        <div class="chip accent" style="top: 40px; right: 40px;">⚡ <span>EV Charging</span></div>
+        <div class="chip gold" style="bottom: 40px; left: 80px;">🗺️ <span>Scenic Route</span></div>
+        <div class="chip primary" style="bottom: 30px; right: 60px;">📍 <span>GPS Tracking</span></div>
+      </div>
+    </section>
+
+    <section class="panel footer">
+      <p>Timure Yatayat • Kathmandu, Nepal • Phone: +977-01-XXXXXX • info@timureyatayat.com</p>
+      <p>© 2026 Timure Yatayat. Proudly serving Nepal’s northern highway.</p>
+    </section>
+  </main>
+
+  <script>
+    const zone = document.getElementById("draggableZone");
+    const chips = zone.querySelectorAll(".chip");
+
+    const state = { active: null, offsetX: 0, offsetY: 0 };
+
+    const startDrag = (event, chip) => {
+      const rect = chip.getBoundingClientRect();
+      const zoneRect = zone.getBoundingClientRect();
+      const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+      const clientY = event.touches ? event.touches[0].clientY : event.clientY;
+
+      state.active = chip;
+      state.offsetX = clientX - rect.left;
+      state.offsetY = clientY - rect.top;
+
+      chip.style.cursor = "grabbing";
+      chip.style.zIndex = 5;
+
+      const move = (moveEvent) => {
+        if (!state.active) return;
+        const moveX = moveEvent.touches ? moveEvent.touches[0].clientX : moveEvent.clientX;
+        const moveY = moveEvent.touches ? moveEvent.touches[0].clientY : moveEvent.clientY;
+
+        const newLeft = Math.min(
+          zoneRect.width - rect.width,
+          Math.max(0, moveX - zoneRect.left - state.offsetX)
+        );
+        const newTop = Math.min(
+          zoneRect.height - rect.height,
+          Math.max(0, moveY - zoneRect.top - state.offsetY)
+        );
+
+        chip.style.left = `${newLeft}px`;
+        chip.style.top = `${newTop}px`;
+        chip.style.right = "auto";
+        chip.style.bottom = "auto";
+      };
+
+      const stop = () => {
+        if (!state.active) return;
+        state.active.style.cursor = "grab";
+        state.active.style.zIndex = 1;
+        state.active = null;
+        document.removeEventListener("mousemove", move);
+        document.removeEventListener("mouseup", stop);
+        document.removeEventListener("touchmove", move);
+        document.removeEventListener("touchend", stop);
+      };
+
+      document.addEventListener("mousemove", move);
+      document.addEventListener("mouseup", stop);
+      document.addEventListener("touchmove", move, { passive: false });
+      document.addEventListener("touchend", stop);
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener("mousedown", (event) => startDrag(event, chip));
+      chip.addEventListener("touchstart", (event) => startDrag(event, chip));
+    });
+  </script>
+</body>
+</html>
